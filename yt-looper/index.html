@@ -166,9 +166,16 @@
     #main-container {
       visibility: hidden;
       height: 0;
+      overflow: hidden;
       display: flex;
       width: 100%;
       margin-bottom: 0 !important;
+    }
+
+    #main-container.is-visible {
+      visibility: visible;
+      height: auto;
+      overflow: visible;
     }
 
     .player-container {
@@ -361,6 +368,224 @@
       resize: none;
     }
 
+    .url-container {
+      display: none;
+      margin-bottom: 0.75rem;
+    }
+
+    body.view-home .url-container {
+      display: block;
+    }
+
+    #search-form {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      max-width: 640px;
+      width: 100%;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1;
+      max-width: 440px;
+      margin-bottom: 0 !important;
+      text-align: left !important;
+    }
+
+    #url-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding-right: 2rem;
+    }
+
+    #clear-search-button {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: none;
+      padding: 0 6px;
+      height: 24px;
+      line-height: 22px;
+      font-size: 1rem;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      color: #666;
+      border-radius: 4px;
+    }
+
+    #clear-search-button:hover {
+      opacity: 1;
+      color: #000;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    #nav-bar {
+      display: none;
+      justify-content: flex-start;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      text-align: left !important;
+    }
+
+    body.view-search #nav-bar,
+    body.view-player #nav-bar {
+      display: flex;
+    }
+
+    #nav-bar button {
+      padding: 0.4rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    #home-container {
+      margin-bottom: 0;
+    }
+
+    #search-results-container {
+      max-width: 640px;
+      margin: 16px auto 32px auto;
+      display: none;
+      text-align: left !important;
+    }
+
+    #search-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #ddd;
+      text-align: left !important;
+    }
+
+    #search-query-heading {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #222;
+      margin-bottom: 0 !important;
+      text-align: left !important;
+      word-break: break-word;
+    }
+
+    #search-status {
+      display: none;
+      padding: 1.5rem 1rem;
+      color: #555;
+      text-align: center !important;
+      margin-bottom: 0;
+    }
+
+    #search-status.is-error {
+      color: #a94442;
+      background: #fdf2f2;
+      border: 1px solid #ebccd1;
+      border-radius: 6px;
+    }
+
+    #search-results-list {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 0 !important;
+      text-align: left !important;
+    }
+
+    .search-result-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 8px;
+      border-bottom: 1px solid lightgray;
+      cursor: pointer;
+      text-align: left !important;
+      margin-bottom: 0 !important;
+      border-radius: 4px;
+      transition: background-color 0.15s;
+    }
+
+    .search-result-card:hover,
+    .search-result-card:focus-visible {
+      background-color: #f3f3f3;
+      outline: none;
+    }
+
+    .search-result-thumb-wrapper {
+      position: relative;
+      flex-shrink: 0;
+      width: 140px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 0 !important;
+    }
+
+    .search-result-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .search-result-duration {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      background: rgba(0, 0, 0, 0.82);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 3px;
+      line-height: 1.3;
+      margin-bottom: 0 !important;
+    }
+
+    .search-result-info {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+      text-align: left !important;
+      margin-bottom: 0 !important;
+    }
+
+    .search-result-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.3;
+      margin-bottom: 4px !important;
+      text-align: left !important;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .search-result-channel {
+      color: #666;
+      font-size: 0.85rem;
+      text-align: left !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 0 !important;
+    }
+
+    #search-load-more-container {
+      margin-top: 16px;
+      margin-bottom: 0 !important;
+      text-align: center !important;
+      display: none;
+    }
+
     @media (max-width: 480px) {
       .desktop-only {
         display: none !important;
@@ -374,9 +599,31 @@
         width: calc(100% - 16px);
       }
 
-      .url-container {
+      body.view-home .url-container {
         display: flex;
         gap: 8px;
+      }
+
+      #search-form {
+        width: 100%;
+      }
+
+      .search-input-wrapper {
+        max-width: none;
+      }
+
+      #url-input {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+      }
+
+      #load-url-button {
+        padding: 0.6rem 1.2rem;
+      }
+
+      .search-result-thumb-wrapper {
+        width: 112px;
       }
 
       #main-container {
@@ -450,22 +697,24 @@
     }
 
     @media only screen and (max-height: 600px) and (orientation: landscape) {
-      body {
+      body.view-player {
         margin: 0;
       }
 
-      .url-container, #controls-container {
+      body.view-player .url-container,
+      body.view-player #nav-bar,
+      body.view-player #controls-container {
         display: none;
       }
 
-      .player-container {
+      body.view-player .player-container {
         border: none;
         box-shadow: none;
         width: 100vw;
         height: 100vh;
       }
 
-      #player {
+      body.view-player #player {
         height: 100vh;
         width: 100vw;
         pointer-events: none;
@@ -495,8 +744,17 @@
   </div>
 
   <div class="url-container">
-    <input id="url-input" type="text">
-    <button id="load-url-button">Load</button>
+    <form id="search-form">
+      <div class="search-input-wrapper">
+        <input id="url-input" type="text" placeholder="Search YouTube or paste a YouTube URL" enterkeyhint="search" autocomplete="off">
+        <button id="clear-search-button" type="button" aria-label="Clear search">&times;</button>
+      </div>
+      <button id="load-url-button" type="submit">Go</button>
+    </form>
+  </div>
+
+  <div id="nav-bar">
+    <button id="nav-back-button" type="button">&larr; Back</button>
   </div>
 
   <div id="main-container">
@@ -592,7 +850,20 @@
     </div>
   </div>
 
-  <div id="recent-videos-container"></div>
+  <div id="home-container">
+    <div id="recent-videos-container"></div>
+  </div>
+
+  <div id="search-results-container">
+    <div id="search-header">
+      <div id="search-query-heading"></div>
+    </div>
+    <div id="search-status"></div>
+    <div id="search-results-list"></div>
+    <div id="search-load-more-container">
+      <button id="search-load-more-button" type="button">Load More</button>
+    </div>
+  </div>
   
   <!-- The core Firebase JS SDK is always required and must be listed first -->
   <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
@@ -618,10 +889,400 @@
   </script>
 
   <script>
+    // Replace with your YouTube Data API v3 key from Google Cloud Console.
+    // Recommended: restrict this key by HTTP referrer (your domain) and to YouTube Data API v3 only.
+    const YOUTUBE_API_KEY = 'AIzaSyAXIMQHEcKRRvpQHtOohhedzBDmB5vbtUo';
+
     let $ = window.jQuery;
 
     let pendingRecentVideoSave = false;
+    let pendingVideoDurationInit = false;
     let selectedVideoId = null;
+
+    let currentView = 'home'; // 'home' | 'search' | 'player'
+    let currentVideoMeta = { id: null, title: '', channel: '' };
+    let cameFromSearch = false;
+    let lastSearchQuery = '';
+    let searchInFlight = false;
+    let recentVideosCache = [];
+
+    const SEARCH_CACHE_STORAGE_KEY = 'ytLooperSearchCache';
+    const MAX_CACHED_QUERIES = 20;
+    const searchCache = new Map();
+
+    // Hydrate session search cache
+    try {
+      const savedCache = sessionStorage.getItem(SEARCH_CACHE_STORAGE_KEY);
+      if (savedCache) {
+        const parsed = JSON.parse(savedCache);
+        if (Array.isArray(parsed)) {
+          parsed.forEach(([k, v]) => {
+            if (k && v && Array.isArray(v.items)) {
+              searchCache.set(k, v);
+            }
+          });
+        }
+      }
+    } catch (e) {
+      // Ignore storage errors (e.g. private browsing)
+    }
+
+    function persistSearchCache() {
+      try {
+        const entries = Array.from(searchCache.entries()).slice(-MAX_CACHED_QUERIES);
+        sessionStorage.setItem(SEARCH_CACHE_STORAGE_KEY, JSON.stringify(entries));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function getCachedSearch(normalizedQuery) {
+      return searchCache.get(normalizedQuery) || null;
+    }
+
+    function setCachedSearch(normalizedQuery, entry) {
+      searchCache.delete(normalizedQuery);
+      searchCache.set(normalizedQuery, entry);
+      if (searchCache.size > MAX_CACHED_QUERIES) {
+        const oldestKey = searchCache.keys().next().value;
+        searchCache.delete(oldestKey);
+      }
+      persistSearchCache();
+    }
+
+    function extractYouTubeVideoId(rawInput) {
+      if (!rawInput || typeof rawInput !== 'string') {
+        return null;
+      }
+      const trimmed = rawInput.trim();
+      if (!trimmed || /\s/.test(trimmed)) {
+        return null;
+      }
+      const match = trimmed.match(
+        /^(?:https?:\/\/)?(?:(?:www|m|music)\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})(?:[?&#/].*)?$/i
+      );
+      return match ? match[1] : null;
+    }
+
+    const htmlEntityDecoder = document.createElement('textarea');
+    function decodeHtmlEntities(str) {
+      if (!str) {
+        return '';
+      }
+      htmlEntityDecoder.innerHTML = str;
+      return htmlEntityDecoder.value;
+    }
+
+    function formatIsoDuration(iso) {
+      if (!iso || typeof iso !== 'string') {
+        return '';
+      }
+      if (iso === 'P0D' || iso === 'PT0S') {
+        return 'LIVE';
+      }
+      const match = iso.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
+      if (!match) {
+        return '';
+      }
+      const hours = parseInt(match[1] || '0', 10);
+      const minutes = parseInt(match[2] || '0', 10);
+      const seconds = parseInt(match[3] || '0', 10);
+      if (hours === 0 && minutes === 0 && seconds === 0) {
+        return '';
+      }
+      const secStr = seconds < 10 ? '0' + seconds : '' + seconds;
+      if (hours > 0) {
+        const minStr = minutes < 10 ? '0' + minutes : '' + minutes;
+        return `${hours}:${minStr}:${secStr}`;
+      }
+      return `${minutes}:${secStr}`;
+    }
+
+    function showView(view, options = {}) {
+      const { pushHistory = true } = options;
+
+      if (currentView === 'player' && view !== 'player') {
+        if (window.seekTimeout != null) {
+          clearTimeout(window.seekTimeout);
+          window.seekTimeout = null;
+        }
+        if (player != null && typeof player.pauseVideo === 'function') {
+          player.pauseVideo();
+        }
+      }
+
+      currentView = view;
+      document.body.classList.remove('view-home', 'view-search', 'view-player');
+      document.body.classList.add('view-' + view);
+
+      if (view === 'home') {
+        $('#home-container').show();
+        $('#search-results-container').hide();
+        $('#main-container').removeClass('is-visible');
+      } else if (view === 'search') {
+        $('#home-container').hide();
+        $('#search-results-container').show();
+        $('#main-container').removeClass('is-visible');
+        $('#nav-back-button').html('&larr; Back to Home');
+      } else if (view === 'player') {
+        $('#home-container').hide();
+        $('#search-results-container').hide();
+        $('#main-container').addClass('is-visible');
+        $('#nav-back-button').html(
+          cameFromSearch && lastSearchQuery ? '&larr; Back to Search' : '&larr; Back to Home'
+        );
+      }
+
+      if (pushHistory) {
+        let nextState;
+        if (view === 'home') {
+          nextState = { view: 'home' };
+        } else if (view === 'search') {
+          nextState = { view: 'search', query: lastSearchQuery };
+        } else {
+          nextState = { view: 'player', videoId: selectedVideoId, cameFromSearch };
+        }
+        const curr = history.state || {};
+        const isSame =
+          curr.view === nextState.view &&
+          curr.query === nextState.query &&
+          curr.videoId === nextState.videoId;
+        if (!isSame) {
+          try {
+            history.pushState(nextState, '');
+          } catch (e) {
+            // Ignore history errors
+          }
+        }
+      }
+    }
+
+    try {
+      history.replaceState({ view: 'home' }, '');
+    } catch (e) {
+      // Ignore history errors
+    }
+    document.body.classList.add('view-home');
+
+    window.addEventListener('popstate', function(event) {
+      const state = (event && event.state) || { view: 'home' };
+      if (state.view === 'home') {
+        showView('home', { pushHistory: false });
+      } else if (state.view === 'search') {
+        const query = state.query || lastSearchQuery;
+        const cached = query ? getCachedSearch(query.toLowerCase()) : null;
+        if (cached) {
+          lastSearchQuery = cached.query;
+          $('#search-query-heading').text(`Results for "${cached.query}"`);
+          renderSearchResults(cached);
+          showView('search', { pushHistory: false });
+        } else {
+          showView('home', { pushHistory: false });
+        }
+      } else if (state.view === 'player') {
+        if (state.videoId && state.videoId === selectedVideoId && player != null) {
+          cameFromSearch = !!state.cameFromSearch;
+          showView('player', { pushHistory: false });
+        } else if (state.videoId) {
+          loadVideo(state.videoId, { pushHistory: false, fromSearch: !!state.cameFromSearch });
+        } else {
+          showView('home', { pushHistory: false });
+        }
+      }
+    });
+
+    function setSearchStatus(message, isError = false) {
+      const $status = $('#search-status');
+      if (!message) {
+        $status.hide().removeClass('is-error').text('');
+        return;
+      }
+      $status.text(message).toggleClass('is-error', isError).show();
+    }
+
+    function renderSearchResults(entry) {
+      const $list = $('#search-results-list');
+      $list.empty();
+
+      if (!entry.items || entry.items.length === 0) {
+        setSearchStatus(`No embeddable videos found for "${entry.query}". Try different keywords or paste a YouTube URL.`, false);
+        $('#search-load-more-container').hide();
+        return;
+      }
+
+      setSearchStatus('');
+
+      entry.items.forEach(function(item) {
+        const $card = $('<div>', {
+          class: 'search-result-card',
+          tabindex: '0',
+          role: 'button'
+        })
+          .attr('data-id', item.id)
+          .attr('data-title', item.title)
+          .attr('data-channel', item.channel);
+
+        const $thumbWrapper = $('<div>', { class: 'search-result-thumb-wrapper' });
+        if (item.thumbnail) {
+          $thumbWrapper.append(
+            $('<img>', {
+              class: 'search-result-thumb',
+              src: item.thumbnail,
+              alt: item.title,
+              loading: 'lazy'
+            })
+          );
+        }
+        if (item.duration) {
+          $thumbWrapper.append(
+            $('<div>', { class: 'search-result-duration' }).text(item.duration)
+          );
+        }
+
+        const $info = $('<div>', { class: 'search-result-info' });
+        $info.append($('<div>', { class: 'search-result-title' }).text(item.title));
+        $info.append($('<div>', { class: 'search-result-channel' }).text(item.channel));
+
+        $card.append($thumbWrapper, $info);
+        $list.append($card);
+      });
+
+      if (entry.nextPageToken) {
+        $('#search-load-more-button').prop('disabled', false).text('Load More');
+        $('#search-load-more-container').show();
+      } else {
+        $('#search-load-more-container').hide();
+      }
+    }
+
+    async function performYouTubeSearch(rawQuery, options = {}) {
+      const { pageToken = null, pushHistory = true } = options;
+      const query = (rawQuery || '').trim();
+      if (!query) {
+        return;
+      }
+      if (searchInFlight) {
+        return;
+      }
+
+      const cacheKey = query.toLowerCase();
+      lastSearchQuery = query;
+      $('#search-query-heading').text(`Results for "${query}"`);
+
+      if (!pageToken) {
+        const cached = getCachedSearch(cacheKey);
+        if (cached) {
+          renderSearchResults(cached);
+          showView('search', { pushHistory });
+          return;
+        }
+        $('#search-results-list').empty();
+        $('#search-load-more-container').hide();
+        setSearchStatus('Searching YouTube...');
+        showView('search', { pushHistory });
+      } else {
+        $('#search-load-more-button').prop('disabled', true).text('Loading...');
+      }
+
+      if (!YOUTUBE_API_KEY || YOUTUBE_API_KEY === 'YOUR_YOUTUBE_API_KEY_HERE') {
+        setSearchStatus(
+          'YouTube search requires an API key. Set YOUTUBE_API_KEY in index.html to enable search — you can still paste a YouTube URL above.',
+          true
+        );
+        $('#search-load-more-container').hide();
+        return;
+      }
+
+      searchInFlight = true;
+      try {
+        let searchUrl =
+          `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=50` +
+          `&q=${encodeURIComponent(query)}&key=${encodeURIComponent(YOUTUBE_API_KEY)}`;
+        if (pageToken) {
+          searchUrl += `&pageToken=${encodeURIComponent(pageToken)}`;
+        }
+
+        const response = await fetch(searchUrl);
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          const reason = data && data.error && data.error.errors && data.error.errors[0] && data.error.errors[0].reason;
+          let errorMsg = 'Search failed. Please try again or paste a YouTube URL directly.';
+          if (reason === 'quotaExceeded' || reason === 'dailyLimitExceeded') {
+            errorMsg = 'Daily YouTube search limit reached. You can still paste a YouTube URL above or pick from Recent Videos.';
+          } else if (reason === 'keyInvalid' || reason === 'accessNotConfigured' || reason === 'ipRefererBlocked') {
+            errorMsg = 'YouTube search API key is invalid or not enabled for YouTube Data API v3. You can still paste a YouTube URL above.';
+          }
+          if (!pageToken) {
+            setSearchStatus(errorMsg, true);
+          } else {
+            alert(errorMsg);
+            $('#search-load-more-button').prop('disabled', false).text('Load More');
+          }
+          return;
+        }
+
+        const rawItems = Array.isArray(data.items) ? data.items : [];
+        const newItems = rawItems
+          .filter(item => item && item.id && item.id.videoId && item.snippet)
+          .map(item => ({
+            id: item.id.videoId,
+            title: decodeHtmlEntities(item.snippet.title || ''),
+            channel: decodeHtmlEntities(item.snippet.channelTitle || ''),
+            thumbnail:
+              (item.snippet.thumbnails && item.snippet.thumbnails.medium && item.snippet.thumbnails.medium.url) ||
+              (item.snippet.thumbnails && item.snippet.thumbnails.default && item.snippet.thumbnails.default.url) ||
+              '',
+            duration: ''
+          }));
+
+        if (newItems.length > 0) {
+          try {
+            const ids = newItems.map(i => i.id).join(',');
+            const videosUrl =
+              `https://www.googleapis.com/youtube/v3/videos?part=contentDetails` +
+              `&id=${encodeURIComponent(ids)}&key=${encodeURIComponent(YOUTUBE_API_KEY)}`;
+            const videosResp = await fetch(videosUrl);
+            if (videosResp.ok) {
+              const videosData = await videosResp.json();
+              const durationMap = new Map();
+              (videosData.items || []).forEach(v => {
+                if (v && v.id && v.contentDetails && v.contentDetails.duration) {
+                  durationMap.set(v.id, formatIsoDuration(v.contentDetails.duration));
+                }
+              });
+              newItems.forEach(item => {
+                if (durationMap.has(item.id)) {
+                  item.duration = durationMap.get(item.id);
+                }
+              });
+            }
+          } catch (e) {
+            // Degrade gracefully without durations
+          }
+        }
+
+        const existing = pageToken ? getCachedSearch(cacheKey) : null;
+        const mergedItems = existing ? existing.items.concat(newItems) : newItems;
+        const entry = {
+          query,
+          items: mergedItems,
+          nextPageToken: data.nextPageToken || null
+        };
+        setCachedSearch(cacheKey, entry);
+        renderSearchResults(entry);
+      } catch (err) {
+        const netMsg = 'Could not reach YouTube Search. Please check your connection and try again.';
+        if (!pageToken) {
+          setSearchStatus(netMsg, true);
+        } else {
+          alert(netMsg);
+          $('#search-load-more-button').prop('disabled', false).text('Load More');
+        }
+      } finally {
+        searchInFlight = false;
+      }
+    }
 
     let latestSavedNotes = '';
     let latestSavedLoopStartTime = 0;
@@ -681,41 +1342,60 @@
       }
     }, 5000);
 
-    db.collection('config').doc('recent-videos').get().then(function(doc) {
-      const recentVideos = doc.data().videos;
-      for (let i = recentVideos.length - 1; i >= Math.max(0, recentVideos.length - 5); i--) {
-        $('#recent-videos-container').append(`
-          <div class="recent-video">
-            <div class="recent-video-info">
-              <div class="recent-video-title">${ recentVideos[i].title }</div>
-              <div class="recent-video-channel">${ recentVideos[i].channel }</div>
-            </div>
-            <div class="recent-video-actions">
-              <button class="recent-video-play" data-id="${ recentVideos[i].id }">Play</button>
-              <button class="recent-video-remove" data-id="${ recentVideos[i].id }">Remove</button>
-            </div>
-          </div>
-        `);
+    function renderRecentVideos(videos) {
+      recentVideosCache = Array.isArray(videos) ? videos : [];
+      const $container = $('#recent-videos-container');
+      $container.empty();
+      for (let i = recentVideosCache.length - 1; i >= Math.max(0, recentVideosCache.length - 5); i--) {
+        const vid = recentVideosCache[i];
+        const $row = $('<div>', { class: 'recent-video' });
+        const $info = $('<div>', { class: 'recent-video-info' });
+        $info.append($('<div>', { class: 'recent-video-title' }).text(vid.title || ''));
+        $info.append($('<div>', { class: 'recent-video-channel' }).text(vid.channel || ''));
+        const $actions = $('<div>', { class: 'recent-video-actions' });
+        $actions.append(
+          $('<button>', { class: 'recent-video-play', type: 'button' })
+            .attr('data-id', vid.id)
+            .attr('data-title', vid.title || '')
+            .attr('data-channel', vid.channel || '')
+            .text('Play')
+        );
+        $actions.append(
+          $('<button>', { class: 'recent-video-remove', type: 'button' })
+            .attr('data-id', vid.id)
+            .text('Remove')
+        );
+        $row.append($info, $actions);
+        $container.append($row);
       }
-      $('body').on('click', '.recent-video-play', function() {
-        const videoId = $(this).data('id');
-        loadVideo(videoId);
-      });
-      $('body').on('click', '.recent-video-remove', function() {
-        const videoId = $(this).data('id');
-        db.collection('config').doc('recent-videos').get().then(function(doc) {
-          const recentVideos = doc.data().videos;
-          const indexOfSelectedVideo = recentVideos.findIndex(v => v.id === videoId);
-          if (indexOfSelectedVideo >= 0) {
-            recentVideos.splice(indexOfSelectedVideo, 1);
-          }
-          db.collection('config').doc('recent-videos').set({
-            videos: recentVideos
-          }).then(() => {
-            window.location.reload();
-          });
+    }
+
+    $('body').on('click', '.recent-video-play', function() {
+      const videoId = $(this).attr('data-id');
+      const title = $(this).attr('data-title') || '';
+      const channel = $(this).attr('data-channel') || '';
+      loadVideo(videoId, { fromSearch: false, pushHistory: true, title, channel });
+    });
+
+    $('body').on('click', '.recent-video-remove', function() {
+      const videoId = $(this).attr('data-id');
+      db.collection('config').doc('recent-videos').get().then(function(doc) {
+        const recentVideos = (doc.exists && doc.data() && Array.isArray(doc.data().videos)) ? doc.data().videos : [];
+        const indexOfSelectedVideo = recentVideos.findIndex(v => v.id === videoId);
+        if (indexOfSelectedVideo >= 0) {
+          recentVideos.splice(indexOfSelectedVideo, 1);
+        }
+        db.collection('config').doc('recent-videos').set({
+          videos: recentVideos
+        }).then(() => {
+          renderRecentVideos(recentVideos);
         });
       });
+    });
+
+    db.collection('config').doc('recent-videos').get().then(function(doc) {
+      const recentVideos = (doc.exists && doc.data() && Array.isArray(doc.data().videos)) ? doc.data().videos : [];
+      renderRecentVideos(recentVideos);
     });
 
     // 2. This code loads the IFrame Player API code asynchronously.
@@ -733,22 +1413,24 @@
       /* placeholder */
     }
 
-    // 4. The API will call this function when the video player is ready.
-    function onPlayerReady(event) {
-      let currPlayer = event.target;
+    function syncPlayerDurationAndLoop(currPlayer) {
+      const duration = typeof currPlayer.getDuration === 'function' ? currPlayer.getDuration() : 0;
+      if (!duration || duration <= 0) {
+        return;
+      }
+      pendingVideoDurationInit = false;
 
-      $('#start-input').data('duration-max', toHHMMSS(currPlayer.getDuration()));
-      $('#end-input').data('duration-max', toHHMMSS(currPlayer.getDuration()));
+      $('#start-input').data('duration-max', toHHMMSS(duration));
+      $('#end-input').data('duration-max', toHHMMSS(duration));
 
       $('#start-input').val(latestSavedLoopStartTime ? toHHMMSS(latestSavedLoopStartTime) : "00:00:00");
-      $('#end-input').val(latestSavedLoopEndTime ? toHHMMSS(latestSavedLoopEndTime) : toHHMMSS(currPlayer.getDuration()));
+      $('#end-input').val(latestSavedLoopEndTime ? toHHMMSS(latestSavedLoopEndTime) : toHHMMSS(duration));
 
       $('#speed-slider').val(1);
-
-      currPlayer.playVideo();
+      $('#speed-slider-text').text('1.0');
 
       if (latestSavedLoopEndTime === 0) {
-        latestSavedLoopEndTime = currPlayer.getDuration();
+        latestSavedLoopEndTime = duration;
       }
 
       if (latestSavedLoopStartTime !== 0) {
@@ -756,49 +1438,119 @@
       }
     }
 
+    // 4. The API will call this function when the video player is ready.
+    function onPlayerReady(event) {
+      let currPlayer = event.target;
+      syncPlayerDurationAndLoop(currPlayer);
+      if (currentView === 'player') {
+        currPlayer.playVideo();
+      }
+    }
+
     // 5. The API calls this function when the player's state changes.
-    //    The function indicates that when playing a video (state=1),
-    //    the player should play for six seconds and then stop.
     function onPlayerStateChange(event) {
       if (event.data === -1) {
         pendingRecentVideoSave = true;
-      } else if (event.data === 1 && pendingRecentVideoSave) {
-        pendingRecentVideoSave = false;
-        const videoData = event.target.getVideoData();
-        db.collection('config').doc('recent-videos').get().then(function(doc) {
-          const recentVideos = doc.data().videos;
-          const indexOfCurrVideo = recentVideos.findIndex(v => v.id === videoData.video_id);
-          if (indexOfCurrVideo >= 0) {
-            recentVideos.splice(indexOfCurrVideo, 1);
-          }
-          recentVideos.push({
+      } else if (event.data === 1) {
+        if (pendingVideoDurationInit) {
+          syncPlayerDurationAndLoop(event.target);
+        }
+        const videoData = typeof event.target.getVideoData === 'function' ? event.target.getVideoData() : null;
+        if (videoData && videoData.video_id) {
+          currentVideoMeta = {
             id: videoData.video_id,
-            channel: videoData.author,
-            title: videoData.title
+            title: videoData.title || currentVideoMeta.title,
+            channel: videoData.author || currentVideoMeta.channel
+          };
+        }
+        if (pendingRecentVideoSave && videoData && videoData.video_id) {
+          pendingRecentVideoSave = false;
+          db.collection('config').doc('recent-videos').get().then(function(doc) {
+            const recentVideos = (doc.exists && doc.data() && Array.isArray(doc.data().videos)) ? doc.data().videos : [];
+            const indexOfCurrVideo = recentVideos.findIndex(v => v.id === videoData.video_id);
+            if (indexOfCurrVideo >= 0) {
+              recentVideos.splice(indexOfCurrVideo, 1);
+            }
+            recentVideos.push({
+              id: videoData.video_id,
+              channel: videoData.author,
+              title: videoData.title
+            });
+            db.collection('config').doc('recent-videos').set({
+              videos: recentVideos
+            }).then(() => {
+              renderRecentVideos(recentVideos);
+            });
           });
-          db.collection('config').doc('recent-videos').set({
-            videos: recentVideos
-          });
-        });
+        }
       }
-      /* placeholder */
     }
 
     // set up listeners
 
-    $('#load-url-button').click(function() {
-      let url = $('#url-input').val();
-      var regExp = /^.*((youtu.be\/)|(v\/)|(\/u\/\w\/)|(embed\/)|(watch\?))\??v?=?([^#&?]*).*/;
-      var match = url.match(regExp);
-      if (match && match[7].length == 11) {
-        let vidId = match[7];
-        if (player != null) {
-          player.destroy();
-          player = null;
-        }
-        loadVideo(vidId);
+    $('#search-form').on('submit', function(e) {
+      e.preventDefault();
+      const rawInput = $('#url-input').val().trim();
+      if (!rawInput) {
+        $('#url-input').focus();
+        return;
+      }
+      const vidId = extractYouTubeVideoId(rawInput);
+      if (vidId) {
+        loadVideo(vidId, { fromSearch: false, pushHistory: true });
       } else {
-        alert('Invalid YouTube URL');
+        performYouTubeSearch(rawInput, { pushHistory: true });
+      }
+    });
+
+    $('#url-input').on('input', function() {
+      if ($(this).val().length > 0) {
+        $('#clear-search-button').show();
+      } else {
+        $('#clear-search-button').hide();
+      }
+    });
+
+    $('#clear-search-button').click(function() {
+      $('#url-input').val('').focus();
+      $(this).hide();
+    });
+
+    $('#nav-back-button').click(function() {
+      if (currentView === 'search') {
+        showView('home', { pushHistory: true });
+      } else if (currentView === 'player') {
+        if (cameFromSearch && lastSearchQuery) {
+          performYouTubeSearch(lastSearchQuery, { pushHistory: true });
+        } else {
+          showView('home', { pushHistory: true });
+        }
+      }
+    });
+
+    $('#search-load-more-button').click(function() {
+      if (!lastSearchQuery) {
+        return;
+      }
+      const cached = getCachedSearch(lastSearchQuery.toLowerCase());
+      if (cached && cached.nextPageToken) {
+        performYouTubeSearch(lastSearchQuery, { pageToken: cached.nextPageToken, pushHistory: false });
+      }
+    });
+
+    $('body').on('click', '.search-result-card', function() {
+      const videoId = $(this).attr('data-id');
+      const title = $(this).attr('data-title') || '';
+      const channel = $(this).attr('data-channel') || '';
+      if (videoId) {
+        loadVideo(videoId, { fromSearch: true, pushHistory: true, title, channel });
+      }
+    });
+
+    $('body').on('keydown', '.search-result-card', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        $(this).click();
       }
     });
     
@@ -985,6 +1737,9 @@
 
     let stoppedTime = null;
     window.playbackInterval = setInterval(function() {
+      if (currentView !== 'player') {
+        return;
+      }
       if (player != null && typeof player.getCurrentTime === 'function') {
         let currTime = player.getCurrentTime();
         let startTime = toSeconds($('#start-input').val());
@@ -1021,8 +1776,41 @@
       return (+a[0]) * 60 * 60 + (+a[1]) * 60 + (+a[2]);
     }
 
-    function loadVideo(id) {
+    function loadVideo(id, options = {}) {
+      const { fromSearch = false, pushHistory = true, title = '', channel = '' } = options;
+
+      if (id === selectedVideoId && player != null) {
+        cameFromSearch = fromSearch;
+        if (typeof player.playVideo === 'function') {
+          player.playVideo();
+        }
+        showView('player', { pushHistory });
+        return;
+      }
+
+      if (window.seekTimeout != null) {
+        clearTimeout(window.seekTimeout);
+        window.seekTimeout = null;
+      }
+      stoppedTime = null;
+
+      latestSavedNotes = '';
+      latestSavedLoopStartTime = 0;
+      latestSavedLoopEndTime = 0;
+      $('#notes-text').val('');
+      $('#start-input').val('00:00:00');
+      $('#end-input').val('00:00:00');
+      $('#end-loop-button').prop('disabled', true);
+      $('#reset-loop-button').prop('disabled', true);
+      $('#speed-slider').val(1);
+      $('#speed-slider-text').text('1.0');
+
       selectedVideoId = id;
+      cameFromSearch = fromSearch;
+      currentVideoMeta = { id, title, channel };
+      pendingVideoDurationInit = true;
+      pendingRecentVideoSave = true;
+
       if (player == null) {
         player = new YT.Player('player', {
           height: screen.width * 0.609375 * 0.7,
@@ -1040,22 +1828,25 @@
       } else {
         player.loadVideoById(id, 0);
       }
+
       $('#saved-loops-ul').empty();
-      $('#main-container').css('height', 'auto');
-      $('#main-container').css('visibility', 'visible');
       $('#loop-desc-container').show();
-      $('#recent-videos-container').hide();
+      showView('player', { pushHistory });
+
       db.collection('notes').doc(id).get().then(function(doc) {
+        if (selectedVideoId !== id) {
+          return;
+        }
         if (doc.exists) {
-          latestSavedNotes = doc.data().text;
-          latestSavedLoopStartTime = doc.data().loopStartTime;
-          latestSavedLoopEndTime = doc.data().loopEndTime;
+          latestSavedNotes = doc.data().text || '';
+          latestSavedLoopStartTime = doc.data().loopStartTime || 0;
+          latestSavedLoopEndTime = doc.data().loopEndTime || 0;
           $('#notes-text').val(latestSavedNotes);
           $('#start-input').val(toHHMMSS(latestSavedLoopStartTime));
           $('#end-input').val(toHHMMSS(latestSavedLoopEndTime));
           $('#end-loop-button').prop('disabled', false);
           $('#reset-loop-button').prop('disabled', false);
-          if (player != null) {
+          if (player != null && typeof player.seekTo === 'function') {
             player.seekTo(latestSavedLoopStartTime, true);
           }
         }
